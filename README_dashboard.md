@@ -1,6 +1,19 @@
 # Dashboard web da Mega-Sena
 
-O projeto agora possui uma versão JavaScript/Node.js com upload manual do arquivo XLSX. A versão Python continua disponível em `mega_dashboard.py` como legado.
+O projeto possui uma versão JavaScript/Node.js com upload manual do arquivo XLSX, uma entrada Streamlit em `app.py` e as funções de análise Python em `mega_dashboard.py`.
+
+## Versão Streamlit
+
+A entrada `app.py` hospeda a interface histórica existente dentro do Streamlit e usa `data/Mega-Sena.xlsx` como base padrão.
+
+Para executar localmente:
+
+```powershell
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+No Streamlit Community Cloud, selecione a branch `main` e use `app.py` como arquivo principal.
 
 ## Versão JavaScript
 
