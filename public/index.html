@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mega-Sena · Dashboard JavaScript</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">Dashboard JavaScript · análise histórica</p>
+        <h1>Mega-Sena</h1>
+        <p class="sub">Atualize a base enviando um novo arquivo XLSX quando houver novos concursos.</p>
+      </div>
+      <div id="sourceInfo" class="source">Carregando dados…</div>
+    </header>
+
+    <section class="upload-panel">
+      <form id="uploadForm" enctype="multipart/form-data">
+        <div>
+          <strong>Atualizar resultados</strong>
+          <span class="caption">Selecione o XLSX completo, desde o concurso 1.</span>
+        </div>
+        <input id="fileInput" type="file" name="file" accept=".xlsx,.xls" required />
+        <button id="uploadButton" type="submit">Enviar e recalcular</button>
+        <span id="uploadStatus" class="caption" role="status"></span>
+      </form>
+    </section>
+
+    <div class="controls">
+      <span class="caption">Janela recente:</span>
+      <select id="windowSelect">
+        <option value="10">Últimos 10</option>
+        <option value="50">Últimos 50</option>
+        <option value="100" selected>Últimos 100</option>
+        <option value="500">Últimos 500</option>
+      </select>
+      <div class="tabs">
+        <button class="tab active" data-section="overview">Visão geral</button>
+        <button class="tab" data-section="frequency">Frequência</button>
+        <button class="tab" data-section="combos">Combinações</button>
+        <button class="tab" data-section="progression">Progressão</button>
+        <button class="tab" data-section="patterns">Padrões</button>
+        <button class="tab" data-section="model">Modelo experimental</button>
+        <button class="tab" data-section="recommendations">Sugestões de jogos</button>
+      </div>
+    </div>
+
+    <section id="overview" class="section active"></section>
+    <section id="frequency" class="section"></section>
+    <section id="combos" class="section"></section>
+    <section id="progression" class="section"></section>
+    <section id="patterns" class="section"></section>
+    <section id="model" class="section"></section>
+    <section id="recommendations" class="section"></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
