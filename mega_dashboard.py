@@ -538,7 +538,7 @@ def render_page(analysis):
 <body>
   <main class="shell">
     <header>
-      <div><p class="eyebrow">Análise histórica + modelo experimental</p><h1>Mega-Sena</h1><p class="sub">Frequências, progressão, atrasos, combinações repetidas e cenários de jogos</p></div>
+      <div><p class="eyebrow">Análise histórica matematica </p><h1>Mega-Sena</h1><p class="sub">Frequências, progressão, atrasos, combinações repetidas e cenários de jogos</p></div>
       <div class="source">Fonte: <strong>{esc(analysis['source'])}</strong><br />Concursos {analysis['first_contest']} a {analysis['last_contest']} · {analysis['first_date']} a {analysis['last_date']}</div>
     </header>
     <div class="controls">
