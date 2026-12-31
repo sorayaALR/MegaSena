@@ -1134,7 +1134,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"ok": True, "contests": self.analysis["contests"]}).encode("utf-8"))
             return
         if path == '/dashboard-bg.jpeg':
-            image_path = Path(__file__).resolve().parent / 'public' / 'dashboard-bg.jpeg'
+            image_path = Path(__file__).resolve().parent / 'dashboard-bg.jpeg'
             body = image_path.read_bytes()
             self.send_response(200)
             self.send_header('Content-Type', 'image/jpeg')

@@ -507,6 +507,14 @@ const server = http.createServer(async (req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
     if (req.method === 'GET' && requestUrl.pathname === '/health') return sendJson(res, 200, { ok: true, contests: analysis.contests, source: analysis.source });
+    if (req.method === 'GET' && requestUrl.pathname === '/dashboard-bg.jpeg') {
+      const imagePath = path.join(__dirname, 'dashboard-bg.jpeg');
+      if (!fs.existsSync(imagePath) || !fs.statSync(imagePath).isFile()) { res.writeHead(404); res.end('Not found'); return; }
+      const image = fs.readFileSync(imagePath);
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': image.length, 'Cache-Control': 'no-cache' });
+      res.end(image);
+      return;
+    }
     if (req.method === 'GET' && requestUrl.pathname === '/api/analysis') return sendJson(res, 200, analysis);
     if (req.method === 'POST' && requestUrl.pathname === '/api/upload') {
       const body = await readRequestBody(req);
